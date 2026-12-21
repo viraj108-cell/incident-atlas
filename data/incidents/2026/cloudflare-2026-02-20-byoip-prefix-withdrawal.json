@@ -1,0 +1,41 @@
+{
+  "id": "cloudflare-2026-02-20-byoip-prefix-withdrawal",
+  "organization": "Cloudflare",
+  "title": "Cleanup task treated an empty flag as 'all' and withdrew BYOIP prefixes",
+  "incident_date": "2026-02-20",
+  "published_date": "2026-02-21",
+  "source_url": "https://blog.cloudflare.com/cloudflare-outage-february-20-2026/",
+  "duration_minutes": 307,
+  "impact": "About a quarter of BYOIP prefixes were withdrawn, making customer services on them unreachable; some needed manual restoration and a global config rollout.",
+  "services": [
+    "byoip",
+    "cdn",
+    "spectrum",
+    "magic-transit",
+    "dedicated-egress"
+  ],
+  "trigger": "deploy",
+  "root_cause": "software_bug",
+  "contributing_factors": [
+    "insufficient_validation",
+    "slow_rollback"
+  ],
+  "detection": "unknown",
+  "time_to_detect_minutes": 17,
+  "mitigation": [
+    "hotfix_deploy",
+    "manual_data_fix",
+    "other"
+  ],
+  "lessons": [
+    "An empty filter in a destructive API call should never mean 'everything'.",
+    "Add a circuit breaker that stops withdrawals happening too fast or too broadly.",
+    "Keep operational state apart from customer config so rollback is clean."
+  ],
+  "tags": [
+    "bgp",
+    "byoip",
+    "automation"
+  ],
+  "added": "2026-12-21"
+}

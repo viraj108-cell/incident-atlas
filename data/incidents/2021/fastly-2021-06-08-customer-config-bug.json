@@ -1,0 +1,30 @@
+{
+  "id": "fastly-2021-06-08-customer-config-bug",
+  "organization": "Fastly",
+  "title": "A valid customer config triggered a latent bug and broke most of the edge",
+  "incident_date": "2021-06-08",
+  "published_date": "2021-06-08",
+  "source_url": "https://fastly.com/blog/summary-of-june-8-outage",
+  "duration_minutes": 168,
+  "impact": "About 85% of the network returned errors; most services recovered within about an hour of onset.",
+  "services": [
+    "cdn"
+  ],
+  "trigger": "config_change",
+  "root_cause": "software_bug",
+  "contributing_factors": [],
+  "detection": "automated_alert",
+  "time_to_detect_minutes": 1,
+  "mitigation": [
+    "config_revert"
+  ],
+  "lessons": [
+    "A bug shipped weeks earlier can sit dormant until one customer's settings hit it.",
+    "Work on shortening the gap between detecting an outage and isolating its trigger."
+  ],
+  "tags": [
+    "edge",
+    "latent-bug"
+  ],
+  "added": "2026-12-21"
+}

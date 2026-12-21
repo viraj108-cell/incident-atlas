@@ -1,0 +1,39 @@
+{
+  "id": "github-2026-11-09-actions-db-region-move",
+  "organization": "GitHub",
+  "title": "Actions database move to a new region tripped rate limits set too low",
+  "incident_date": "2026-11-09",
+  "published_date": "2026-12-09",
+  "source_url": "https://github.blog/news-insights/company-news/github-availability-report-november-2026/",
+  "duration_minutes": 47,
+  "impact": "Up to 65% of Actions workflow runs were affected, with knock-on errors in webhooks, Pages deploys, Copilot code review and migrations; some runs stayed stuck in concurrency groups afterwards.",
+  "services": [
+    "actions",
+    "webhooks",
+    "pages",
+    "copilot",
+    "enterprise-importer"
+  ],
+  "trigger": "infrastructure_change",
+  "root_cause": "bad_config",
+  "contributing_factors": [
+    "capacity_planning"
+  ],
+  "detection": "unknown",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "scale_up",
+    "rollback",
+    "other"
+  ],
+  "lessons": [
+    "Check that rate-limit counters mean the same thing in the target region before migrating.",
+    "Clients should back off on rate-limit rejections instead of retrying immediately."
+  ],
+  "tags": [
+    "migration",
+    "rate-limiting",
+    "retries"
+  ],
+  "added": "2026-12-21"
+}

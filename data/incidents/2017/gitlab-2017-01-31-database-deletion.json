@@ -1,0 +1,39 @@
+{
+  "id": "gitlab-2017-01-31-database-deletion",
+  "organization": "GitLab",
+  "title": "Engineer wiped the primary database while rebuilding a lagging replica",
+  "incident_date": "2017-01-31",
+  "published_date": "2017-02-10",
+  "source_url": "https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/",
+  "duration_minutes": 1080,
+  "impact": "GitLab.com was down for about 18 hours and about six hours of database changes were lost, including roughly 5,000 projects and 700 new users.",
+  "services": [
+    "gitlab.com",
+    "postgresql"
+  ],
+  "trigger": "security_event",
+  "root_cause": "operator_error",
+  "contributing_factors": [
+    "untested_failover",
+    "missing_monitoring",
+    "documentation_gap",
+    "manual_process"
+  ],
+  "detection": "internal_report",
+  "time_to_detect_minutes": 0,
+  "mitigation": [
+    "manual_data_fix"
+  ],
+  "lessons": [
+    "A backup nobody has restored from is not a backup.",
+    "Alerts for failed backups must reach people; check the delivery path too.",
+    "Document replica rebuilds so nobody improvises on production under pressure."
+  ],
+  "tags": [
+    "data-loss",
+    "postgresql",
+    "backups",
+    "spam"
+  ],
+  "added": "2026-12-21"
+}

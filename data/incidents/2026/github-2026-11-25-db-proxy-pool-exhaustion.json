@@ -1,0 +1,38 @@
+{
+  "id": "github-2026-11-25-db-proxy-pool-exhaustion",
+  "organization": "GitHub",
+  "title": "Slow database log rotation exhausted proxy connections and overloaded it",
+  "incident_date": "2026-11-25",
+  "published_date": "2026-12-09",
+  "source_url": "https://github.blog/news-insights/company-news/github-availability-report-november-2026/",
+  "duration_minutes": 57,
+  "impact": "About 4% of github.com and 2% of API requests failed on average, peaking at 17% and 4%; PRs, issues and SSH pushes were hit hardest.",
+  "services": [
+    "github.com",
+    "api",
+    "pull-requests",
+    "issues",
+    "git",
+    "actions",
+    "webhooks"
+  ],
+  "trigger": "maintenance_operation",
+  "root_cause": "capacity_exhaustion",
+  "contributing_factors": [],
+  "detection": "automated_alert",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "traffic_shed",
+    "failover"
+  ],
+  "lessons": [
+    "A proxy that queues requests when its pool is empty can stay overloaded after the cause clears; fail fast instead.",
+    "Rotate database change logs less often so write pauses are rarer."
+  ],
+  "tags": [
+    "database",
+    "connection-pool",
+    "proxy"
+  ],
+  "added": "2026-12-21"
+}
