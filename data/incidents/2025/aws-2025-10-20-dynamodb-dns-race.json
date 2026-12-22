@@ -1,0 +1,50 @@
+{
+  "id": "aws-2025-10-20-dynamodb-dns-race",
+  "organization": "AWS",
+  "title": "DNS automation race emptied DynamoDB's us-east-1 endpoint, cascading into EC2 and NLB",
+  "incident_date": "2025-10-20",
+  "published_date": null,
+  "source_url": "https://aws.amazon.com/message/101925/",
+  "duration_minutes": 872,
+  "impact": "DynamoDB in us-east-1 was unreachable for about three hours, and knock-on failures in EC2 launches, load balancers, Lambda and other services lasted until mid-afternoon Pacific time.",
+  "services": [
+    "dynamodb",
+    "ec2",
+    "nlb",
+    "lambda",
+    "ecs",
+    "eks",
+    "fargate",
+    "sts",
+    "iam",
+    "redshift",
+    "connect"
+  ],
+  "trigger": "unknown",
+  "root_cause": "race_condition",
+  "contributing_factors": [
+    "hidden_coupling",
+    "manual_process",
+    "documentation_gap"
+  ],
+  "detection": "unknown",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "manual_data_fix",
+    "traffic_shed",
+    "restart",
+    "other"
+  ],
+  "lessons": [
+    "A staleness check has to hold for the whole apply, not just when it starts.",
+    "Recovery after a dependency returns needs its own tested procedure, or the backlog causes a second collapse.",
+    "Health-check automation should cap how much capacity it can pull at once."
+  ],
+  "tags": [
+    "dns",
+    "route53",
+    "us-east-1",
+    "congestive-collapse"
+  ],
+  "added": "2026-12-22"
+}

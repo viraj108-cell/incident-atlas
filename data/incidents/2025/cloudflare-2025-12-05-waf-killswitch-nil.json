@@ -1,0 +1,37 @@
+{
+  "id": "cloudflare-2025-12-05-waf-killswitch-nil",
+  "organization": "Cloudflare",
+  "title": "Global killswitch on a WAF rule hit a years-old nil bug in the FL1 proxy",
+  "incident_date": "2025-12-05",
+  "published_date": "2025-12-05",
+  "source_url": "https://blog.cloudflare.com/5-december-2025-outage/",
+  "duration_minutes": 25,
+  "impact": "About 28% of Cloudflare's HTTP traffic got 500 errors for 25 minutes, limited to sites on the older FL1 proxy with the Managed Ruleset enabled.",
+  "services": [
+    "cdn",
+    "waf"
+  ],
+  "trigger": "config_change",
+  "root_cause": "software_bug",
+  "contributing_factors": [
+    "global_rollout",
+    "insufficient_validation"
+  ],
+  "detection": "automated_alert",
+  "time_to_detect_minutes": 3,
+  "mitigation": [
+    "config_revert"
+  ],
+  "lessons": [
+    "A config path that reaches the whole fleet in seconds turns small changes into big outages.",
+    "Rarely used paths, like a killswitch on an unusual rule type, need test coverage.",
+    "Unexpected config should fall back to known-good behavior instead of failing requests."
+  ],
+  "tags": [
+    "waf",
+    "lua",
+    "edge",
+    "fl1"
+  ],
+  "added": "2026-12-22"
+}
