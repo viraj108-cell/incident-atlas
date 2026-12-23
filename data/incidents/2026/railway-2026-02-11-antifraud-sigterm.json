@@ -1,0 +1,37 @@
+{
+  "id": "railway-2026-02-11-antifraud-sigterm",
+  "organization": "Railway",
+  "title": "Anti-fraud ruleset matched legitimate workloads and force-stopped about 3% of them",
+  "incident_date": "2026-02-11",
+  "published_date": "2026-02-11",
+  "source_url": "https://blog.railway.com/p/incident-report-february-11-2026",
+  "duration_minutes": 238,
+  "impact": "Roughly 3% of workloads, including Postgres and MySQL databases, were killed and blocked from restarting, with misleading dashboard status.",
+  "services": [
+    "deployments",
+    "databases",
+    "abuse-detection"
+  ],
+  "trigger": "deploy",
+  "root_cause": "software_bug",
+  "contributing_factors": [
+    "insufficient_validation"
+  ],
+  "detection": "internal_report",
+  "time_to_detect_minutes": 14,
+  "mitigation": [
+    "rollback",
+    "other"
+  ],
+  "lessons": [
+    "A clean dry run doesn't prove enforcement is safe; test against a wide set of normal workloads.",
+    "Roll out enforcement by customer tier to cap the blast radius.",
+    "Hard-exclude known legitimate process types from automated kill logic."
+  ],
+  "tags": [
+    "anti-abuse",
+    "fraud-detection",
+    "false-positive"
+  ],
+  "added": "2026-12-23"
+}

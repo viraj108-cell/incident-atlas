@@ -17,4 +17,7 @@ Backfill (older incidents, to keep each batch full):
 - https://github.com/upgundecha/howtheysre
 - Older posts on the blogs above
 
+- PostHog public post-mortems: https://posthog.com/handbook/company/post-mortems
+- Railway incident reports: https://blog.railway.com (posts titled "Incident Report: ...")
+
 Add useful new sources to this file when you find them.

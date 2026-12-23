@@ -1,0 +1,40 @@
+{
+  "id": "posthog-2026-02-02-flags-cache-oom",
+  "organization": "PostHog",
+  "title": "Leftover test data built a giant account that OOM-killed the flag cache workers",
+  "incident_date": "2026-02-02",
+  "published_date": "2026-02-06",
+  "source_url": "https://posthog.com/handbook/company/post-mortems/2026-02-06-feature-flags-cache-degradation.md",
+  "duration_minutes": null,
+  "impact": "Feature flag edits showed in the UI but were slow to reach the flags endpoint and locally evaluating SDKs; no data was lost.",
+  "services": [
+    "feature-flags",
+    "celery",
+    "flags-cache"
+  ],
+  "trigger": "data_change",
+  "root_cause": "software_bug",
+  "contributing_factors": [
+    "missing_monitoring"
+  ],
+  "detection": "unknown",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "scale_up",
+    "restart",
+    "traffic_shed",
+    "manual_data_fix"
+  ],
+  "lessons": [
+    "Don't run test automation against production accounts.",
+    "Cache builders that load everything into memory fail on the largest tenant; batch them.",
+    "Watch queue backlog, since OOM graphs can look calmer during crash loops."
+  ],
+  "tags": [
+    "oom",
+    "celery",
+    "feature-flags",
+    "test-data"
+  ],
+  "added": "2026-12-23"
+}

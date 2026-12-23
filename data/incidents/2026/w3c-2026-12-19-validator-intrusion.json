@@ -1,0 +1,38 @@
+{
+  "id": "w3c-2026-12-19-validator-intrusion",
+  "organization": "W3C",
+  "title": "Flaw in the public HTML validator let an attacker roam internal systems for 32 hours",
+  "incident_date": "2026-12-19",
+  "published_date": "2026-12-21",
+  "source_url": "https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/",
+  "duration_minutes": null,
+  "impact": "An attacker copied password hashes, member records, mailboxes and internal documents; the HTML validator went offline and several other checkers were suspended.",
+  "services": [
+    "nu-html-checker",
+    "validator",
+    "css-validator",
+    "link-checker",
+    "w3c-accounts"
+  ],
+  "trigger": "security_event",
+  "root_cause": "software_bug",
+  "contributing_factors": [],
+  "detection": "automated_alert",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "block_traffic",
+    "other"
+  ],
+  "lessons": [
+    "Keep internet-facing content-processing services cut off from the rest of the network.",
+    "Put secrets in a dedicated manager instead of leaving long-lived keys on servers.",
+    "Alert on unusual activity fast enough to catch lateral movement within minutes."
+  ],
+  "tags": [
+    "security",
+    "breach",
+    "credentials",
+    "preliminary"
+  ],
+  "added": "2026-12-23"
+}

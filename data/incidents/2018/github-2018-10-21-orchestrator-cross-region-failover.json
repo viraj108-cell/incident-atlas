@@ -1,0 +1,42 @@
+{
+  "id": "github-2018-10-21-orchestrator-cross-region-failover",
+  "organization": "GitHub",
+  "title": "43-second network cut made Orchestrator promote primaries across the country",
+  "incident_date": "2018-10-21",
+  "published_date": "2018-10-30",
+  "source_url": "https://github.blog/news-insights/company-news/oct21-post-incident-analysis/",
+  "duration_minutes": 1451,
+  "impact": "GitHub showed stale and inconsistent data for about a day, and webhooks and Pages builds were held back; about 200,000 webhook payloads were dropped.",
+  "services": [
+    "mysql",
+    "orchestrator",
+    "webhooks",
+    "pages"
+  ],
+  "trigger": "maintenance_operation",
+  "root_cause": "bad_config",
+  "contributing_factors": [
+    "untested_failover",
+    "hidden_coupling"
+  ],
+  "detection": "automated_alert",
+  "time_to_detect_minutes": 2,
+  "mitigation": [
+    "failover",
+    "manual_data_fix",
+    "scale_up",
+    "other"
+  ],
+  "lessons": [
+    "Block automated database failover across regions the apps can't run in.",
+    "A brief partition can split writes between sites; plan for reconciling them.",
+    "Use fault injection to test assumptions about failover before a real partition does."
+  ],
+  "tags": [
+    "mysql",
+    "orchestrator",
+    "network-partition",
+    "split-brain"
+  ],
+  "added": "2026-12-23"
+}
