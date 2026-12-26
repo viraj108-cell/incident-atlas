@@ -15,7 +15,7 @@ This repo grows by one reviewed batch per weekday. A scheduled task runs this pr
    - Only record what the write-up says. Unknown is `null` or `"unknown"`. A record full of guesses is worse than no record.
    - `title`, `impact` and `lessons` are short and in your own words. Never paste sentences from the source.
    - If the source page can't be fetched or isn't first-party, skip that incident.
-6. **Check.** `python3 scripts/validate.py` must pass. Then `python3 scripts/build_index.py`. Leave `README.md` as the one line it is.
+6. **Check.** `python3 scripts/validate.py` must pass. Then `python3 scripts/build_index.py`. Don't edit `README.md`.
 7. **Log.** Append one line to `RUNLOG.md`: `- YYYY-MM-DD: +N (M fresh, K backfill)`. If you found a good new source, add it to `SOURCES.md`.
 8. **Open the PR.**
    - Branch `daily/YYYY-MM-DD` from latest `origin/main`.
