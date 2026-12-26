@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Regenerate INDEX.md and the stats block in README.md from data/incidents/."""
+"""Regenerate INDEX.md from data/incidents/."""
 import json
-from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,28 +35,9 @@ def index(recs):
     return "\n".join(lines) + "\n"
 
 
-def stats(recs):
-    if not recs:
-        return "**0 incidents** so far."
-    orgs = len({r["organization"] for r in recs})
-    out = [f"**{len(recs)} incidents** from **{orgs} organizations** so far.", ""]
-    for field, label in (("trigger", "Top triggers"), ("root_cause", "Top root causes"), ("detection", "Detected by")):
-        c = Counter(r[field] for r in recs if r[field] != "unknown")
-        if c:
-            top = ", ".join(f"{k} ({v})" for k, v in c.most_common(5))
-            out.append(f"- {label}: {top}")
-    return "\n".join(out)
-
-
 def main():
     recs = load()
     (ROOT / "INDEX.md").write_text(index(recs), encoding="utf-8")
-    readme = ROOT / "README.md"
-    text = readme.read_text(encoding="utf-8")
-    start, end = "<!-- STATS:START -->", "<!-- STATS:END -->"
-    head, rest = text.split(start, 1)
-    _, tail = rest.split(end, 1)
-    readme.write_text(f"{head}{start}\n{stats(recs)}\n{end}{tail}", encoding="utf-8")
     print(f"Indexed {len(recs)} incidents")
 
 
