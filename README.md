@@ -1,8 +1,8 @@
 # incident-atlas
 
-Companies write good postmortems when things break, but they're spread across a hundred blogs and all look different. I'm putting them in one format so you can ask things like how often a config change was the cause.
+incident-atlas puts public incident postmortems from many companies into one format. You can then count, for example, how frequently a configuration change was the cause.
 
-The full list is in [INDEX.md](INDEX.md). Each incident is one JSON file, like this:
+The full list is in [INDEX.md](INDEX.md). Each incident is one JSON file:
 
 ```json
 {
@@ -17,8 +17,8 @@ The full list is in [INDEX.md](INDEX.md). Each incident is one JSON file, like t
 }
 ```
 
-That one is made up and shortened. Real ones link to the company's own write-up. If the write-up doesn't say something, it's marked unknown and not guessed. [TAXONOMY.md](TAXONOMY.md) explains the categories.
+This example is not a real incident, and it is shortened. Each real record has a link to the postmortem from the company. If the postmortem does not give a value, the record says `unknown` or `null`. [TAXONOMY.md](TAXONOMY.md) explains the categories.
 
-If you know a good one that's missing, open a pull request. [CONTRIBUTING.md](CONTRIBUTING.md) has the format.
+To add a postmortem, open a pull request in the format that [CONTRIBUTING.md](CONTRIBUTING.md) gives.
 
-Records are CC BY 4.0 and the code is MIT. The postmortems belong to the people who wrote them.
+The records have a CC BY 4.0 license and the code has an MIT license. The postmortems are the property of their authors.
