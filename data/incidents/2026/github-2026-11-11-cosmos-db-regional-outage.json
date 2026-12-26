@@ -1,0 +1,35 @@
+{
+  "id": "github-2026-11-11-cosmos-db-regional-outage",
+  "organization": "GitHub",
+  "title": "Regional Cosmos DB gateway crash stalled Actions, webhooks and Pages",
+  "incident_date": "2026-11-11",
+  "published_date": "2026-12-09",
+  "source_url": "https://github.blog/news-insights/company-news/github-availability-report-november-2026/",
+  "duration_minutes": 33,
+  "impact": "Nearly all newly triggered Actions runs were affected; about 3.4 million runs were left pending and uncancelable, sometimes blocking merges.",
+  "services": [
+    "actions",
+    "pages",
+    "copilot",
+    "webhooks",
+    "apps-api"
+  ],
+  "trigger": "dependency_failure",
+  "root_cause": "dependency_outage",
+  "contributing_factors": [],
+  "detection": "automated_alert",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "dependency_recovered"
+  ],
+  "lessons": [
+    "Runs that never start should fail cleanly rather than sit pending forever.",
+    "Regional failover for core workflow services needs to be fast enough to use mid-incident."
+  ],
+  "tags": [
+    "azure",
+    "cosmos-db",
+    "race-condition"
+  ],
+  "added": "2026-12-21"
+}

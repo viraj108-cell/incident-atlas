@@ -1,0 +1,44 @@
+{
+  "id": "microsoft-azure-2026-12-13-storage-host-agent",
+  "organization": "Microsoft Azure",
+  "title": "Internal security scan hit a latent host-agent bug, taking storage servers offline",
+  "incident_date": "2026-12-13",
+  "published_date": null,
+  "source_url": "https://azure.status.microsoft/en-us/status/history/?trackingId=YG6T-SK8",
+  "duration_minutes": 1115,
+  "impact": "Azure Storage and roughly two dozen dependent services failed in multiple regions; most data access was back after about 11 hours, the last resources after about 18.5 hours.",
+  "services": [
+    "storage",
+    "virtual-machines",
+    "sql-database",
+    "cosmos-db",
+    "kubernetes-service",
+    "key-vault",
+    "app-service",
+    "event-hubs",
+    "service-bus",
+    "microsoft-fabric"
+  ],
+  "trigger": "maintenance_operation",
+  "root_cause": "software_bug",
+  "contributing_factors": [
+    "global_rollout"
+  ],
+  "detection": "automated_alert",
+  "time_to_detect_minutes": 5,
+  "mitigation": [
+    "restart",
+    "other"
+  ],
+  "lessons": [
+    "Roll out internal security scans progressively, like any other change.",
+    "A safety mechanism that fences off unhealthy hosts can turn one agent bug into a mass outage.",
+    "Have a recovery path that resets an agent's state without rebooting the host."
+  ],
+  "tags": [
+    "preliminary-pir",
+    "multi-region",
+    "host-agent"
+  ],
+  "added": "2026-12-21"
+}

@@ -1,0 +1,44 @@
+{
+  "id": "cloudflare-2025-11-18-bot-feature-file",
+  "organization": "Cloudflare",
+  "title": "Permissions change doubled a generated feature file and crashed the core proxy",
+  "incident_date": "2025-11-18",
+  "published_date": "2025-11-18",
+  "source_url": "https://blog.cloudflare.com/18-november-2025-outage/",
+  "duration_minutes": 338,
+  "impact": "Widespread 5xx errors across the CDN for about three hours, with Turnstile, Workers KV, Access, dashboard logins and Email Security also degraded until full recovery.",
+  "services": [
+    "cdn",
+    "bot-management",
+    "workers-kv",
+    "access",
+    "turnstile",
+    "dashboard",
+    "email-security"
+  ],
+  "trigger": "config_change",
+  "root_cause": "software_bug",
+  "contributing_factors": [
+    "insufficient_validation",
+    "global_rollout",
+    "hidden_coupling"
+  ],
+  "detection": "automated_alert",
+  "time_to_detect_minutes": 3,
+  "mitigation": [
+    "config_revert",
+    "restart",
+    "other"
+  ],
+  "lessons": [
+    "Validate internally generated config files as strictly as user input.",
+    "Hard limits in the request path need a graceful failure mode, not a panic.",
+    "Keep global kill switches for features that ship data files every few minutes."
+  ],
+  "tags": [
+    "clickhouse",
+    "rust",
+    "edge"
+  ],
+  "added": "2026-12-21"
+}

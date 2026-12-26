@@ -1,0 +1,40 @@
+{
+  "id": "slack-2021-01-04-transit-gateway-saturation",
+  "organization": "Slack",
+  "title": "Post-holiday traffic overwhelmed AWS Transit Gateways and broke autoscaling",
+  "incident_date": "2021-01-04",
+  "published_date": "2021-02-01",
+  "source_url": "https://slack.engineering/slacks-outage-on-january-4th-2021/",
+  "duration_minutes": 220,
+  "impact": "Slack was unavailable or badly degraded for much of the Americas morning on the first workday of the year.",
+  "services": [
+    "slack",
+    "web-tier",
+    "provision-service"
+  ],
+  "trigger": "traffic_surge",
+  "root_cause": "capacity_exhaustion",
+  "contributing_factors": [
+    "tooling_unavailable_during_incident",
+    "hidden_coupling",
+    "capacity_planning"
+  ],
+  "detection": "external_monitoring",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "scale_up",
+    "dependency_recovered",
+    "other"
+  ],
+  "lessons": [
+    "Keep monitoring in the same network path as the data it reads, or it fails with the system.",
+    "Load-test the provisioning service that autoscaling depends on.",
+    "Ask cloud providers to pre-scale shared network gear before known traffic peaks."
+  ],
+  "tags": [
+    "aws",
+    "autoscaling",
+    "networking"
+  ],
+  "added": "2026-12-21"
+}
