@@ -1,0 +1,37 @@
+{
+  "id": "incidentio-2026-05-07-missing-js-bundles",
+  "organization": "incident.io",
+  "title": "Two CI jobs raced on one image tag and shipped a dashboard with missing JS bundles",
+  "incident_date": "2026-05-07",
+  "published_date": null,
+  "source_url": "https://status.incident.io/incidents/01KR0NX0CBM6WZQRQ5EYFGRGW4/write-up",
+  "duration_minutes": 20,
+  "impact": "The web dashboard loaded as a blank page; the API, alert ingestion, escalations, chat integrations and mobile app kept working.",
+  "services": [
+    "web-dashboard",
+    "ci",
+    "deploy-pipeline"
+  ],
+  "trigger": "deploy",
+  "root_cause": "race_condition",
+  "contributing_factors": [
+    "insufficient_validation"
+  ],
+  "detection": "customer_report",
+  "time_to_detect_minutes": 7,
+  "mitigation": [
+    "rollback"
+  ],
+  "lessons": [
+    "Build artifacts for a commit must be immutable; timestamps in asset names broke that.",
+    "Smoke tests should boot the app, not just fetch index.html.",
+    "Only the release pipeline should be able to push deployable images."
+  ],
+  "tags": [
+    "ci",
+    "docker",
+    "frontend",
+    "build-pipeline"
+  ],
+  "added": "2026-12-23"
+}

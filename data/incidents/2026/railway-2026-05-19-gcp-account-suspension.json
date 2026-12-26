@@ -1,0 +1,41 @@
+{
+  "id": "railway-2026-05-19-gcp-account-suspension",
+  "organization": "Railway",
+  "title": "Google Cloud wrongly suspended Railway's account, taking every region offline",
+  "incident_date": "2026-05-19",
+  "published_date": "2026-05-20",
+  "source_url": "https://blog.railway.com/p/incident-report-may-19-2026-gcp-account-outage",
+  "duration_minutes": 474,
+  "impact": "Dashboard, API and logins failed, GCP workloads went down, and once route caches expired, workloads on AWS and Railway Metal were unreachable too.",
+  "services": [
+    "dashboard",
+    "api",
+    "control-plane",
+    "edge-routing",
+    "builds",
+    "databases"
+  ],
+  "trigger": "dependency_failure",
+  "root_cause": "dependency_outage",
+  "contributing_factors": [
+    "hidden_coupling"
+  ],
+  "detection": "automated_alert",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "dependency_recovered",
+    "other"
+  ],
+  "lessons": [
+    "Multi-cloud data planes still fail together if routing depends on one cloud's control plane.",
+    "Getting account access back doesn't restart compute, disks or networking; plan each recovery step.",
+    "Mass re-auth and webhook retries after recovery can hit partner rate limits."
+  ],
+  "tags": [
+    "gcp",
+    "multi-cloud",
+    "account-suspension",
+    "vendor-risk"
+  ],
+  "added": "2026-12-23"
+}

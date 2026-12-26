@@ -1,0 +1,44 @@
+{
+  "id": "roblox-2021-10-28-consul-streaming-boltdb",
+  "organization": "Roblox",
+  "title": "Consul streaming contention and BoltDB bloat kept Roblox down for three days",
+  "incident_date": "2021-10-28",
+  "published_date": null,
+  "source_url": "https://about.roblox.com/newsroom/2022/01/roblox-return-to-service-10-28-10-31-2021",
+  "duration_minutes": 4330,
+  "impact": "Roblox was unavailable to players for about three days; no user data was lost.",
+  "services": [
+    "consul",
+    "vault",
+    "nomad",
+    "caching",
+    "service-discovery"
+  ],
+  "trigger": "config_change",
+  "root_cause": "software_bug",
+  "contributing_factors": [
+    "circular_dependency",
+    "tooling_unavailable_during_incident",
+    "hidden_coupling"
+  ],
+  "detection": "unknown",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "config_revert",
+    "traffic_shed",
+    "manual_data_fix",
+    "other"
+  ],
+  "lessons": [
+    "One shared Consul cluster for every workload is a single point of failure.",
+    "Telemetry that depends on the system it watches goes dark when it's needed most.",
+    "Two unrelated bugs at once can stretch diagnosis from hours to days."
+  ],
+  "tags": [
+    "consul",
+    "boltdb",
+    "hashicorp",
+    "service-discovery"
+  ],
+  "added": "2026-12-23"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "cloudflare-2026-01-08-1111-cname-order",
+  "organization": "Cloudflare",
+  "title": "1.1.1.1 release put CNAMEs after answers and broke strict DNS clients",
+  "incident_date": "2026-01-08",
+  "published_date": "2026-01-14",
+  "source_url": "https://blog.cloudflare.com/cname-a-record-order-dns-standards/",
+  "duration_minutes": null,
+  "impact": "Some 1.1.1.1 users, including glibc-based clients, failed to resolve names, and three Cisco switch models went into reboot loops.",
+  "services": [
+    "1.1.1.1",
+    "dns-resolver"
+  ],
+  "trigger": "deploy",
+  "root_cause": "software_bug",
+  "contributing_factors": [
+    "hidden_coupling",
+    "global_rollout"
+  ],
+  "detection": "unknown",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "rollback"
+  ],
+  "lessons": [
+    "Record ordering in DNS answers is relied on by clients even where the RFCs are vague.",
+    "A memory-saving refactor can change wire output; diff responses, not just behavior."
+  ],
+  "tags": [
+    "dns",
+    "resolver",
+    "rfc-ambiguity"
+  ],
+  "added": "2026-12-23"
+}

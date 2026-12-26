@@ -1,0 +1,36 @@
+{
+  "id": "cloudflare-2026-01-22-miami-route-leak",
+  "organization": "Cloudflare",
+  "title": "Over-broad BGP policy term in Miami leaked internal IPv6 prefixes to peers",
+  "incident_date": "2026-01-22",
+  "published_date": "2026-01-23",
+  "source_url": "https://blog.cloudflare.com/route-leak-incident-january-22-2026/",
+  "duration_minutes": 25,
+  "impact": "IPv6 traffic for some customers and outside networks was funneled through Miami, causing congestion, packet loss and about 12 Gbps of dropped traffic at peak.",
+  "services": [
+    "bgp",
+    "backbone",
+    "ipv6"
+  ],
+  "trigger": "config_change",
+  "root_cause": "routing",
+  "contributing_factors": [
+    "insufficient_validation"
+  ],
+  "detection": "unknown",
+  "time_to_detect_minutes": 15,
+  "mitigation": [
+    "config_revert"
+  ],
+  "lessons": [
+    "Lint routing policies in CI for empty or overly permissive terms.",
+    "Tag routes with BGP communities so peer- and provider-learned routes can never be exported."
+  ],
+  "tags": [
+    "bgp",
+    "route-leak",
+    "automation",
+    "networking"
+  ],
+  "added": "2026-12-23"
+}

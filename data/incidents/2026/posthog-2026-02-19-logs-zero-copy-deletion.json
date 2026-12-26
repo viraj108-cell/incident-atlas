@@ -1,0 +1,38 @@
+{
+  "id": "posthog-2026-02-19-logs-zero-copy-deletion",
+  "organization": "PostHog",
+  "title": "Zero-copy replication bug deleted the US Logs cluster's S3 data",
+  "incident_date": "2026-02-19",
+  "published_date": "2026-02-20",
+  "source_url": "https://posthog.com/handbook/company/post-mortems/2026-02-20-posthog-us-logs-data-loss.md",
+  "duration_minutes": 1519,
+  "impact": "US customers permanently lost Logs data older than three days; recent data was rebuilt from Kafka and other products were unaffected.",
+  "services": [
+    "logs",
+    "clickhouse",
+    "s3"
+  ],
+  "trigger": "maintenance_operation",
+  "root_cause": "software_bug",
+  "contributing_factors": [
+    "missing_monitoring"
+  ],
+  "detection": "unknown",
+  "time_to_detect_minutes": 518,
+  "mitigation": [
+    "manual_data_fix",
+    "other"
+  ],
+  "lessons": [
+    "Audit experimental database settings before a product goes GA.",
+    "Turn on object versioning under storage that a database can delete from.",
+    "Monitor cold-data integrity, not just ingestion and query errors."
+  ],
+  "tags": [
+    "data-loss",
+    "clickhouse",
+    "replication",
+    "s3"
+  ],
+  "added": "2026-12-23"
+}
