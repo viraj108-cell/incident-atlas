@@ -7,6 +7,7 @@ Fresh postmortems (check these for anything published since the last run):
 - AWS post-event summaries: https://aws.amazon.com/premiumsupport/technology/pes/
 - Google Cloud incident history: https://status.cloud.google.com/summary
 - Azure post-incident reviews: https://azure.status.microsoft/en-us/status/history/
+- OpenAI status-page write-ups (incident pages with a /write-up suffix): https://status.openai.com/history
 - Atlassian, Slack, Fastly, Datadog, Discord, Stripe, Heroku, Linear, Vercel, Fly.io, Railway, Render, PagerDuty, Honeycomb, Incident.io and other engineering blogs and status pages
 - Web search for "postmortem" / "incident report" / "post-incident review" restricted to the last week
 

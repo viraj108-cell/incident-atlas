@@ -1,0 +1,46 @@
+{
+  "id": "google-cloud-2026-08-20-us-west1-fiber-maintenance",
+  "organization": "Google Cloud",
+  "title": "Fiber maintenance cut us-west1 inter-campus capacity and rerouting failed to absorb it",
+  "incident_date": "2026-08-20",
+  "published_date": "2026-08-27",
+  "source_url": "https://status.cloud.google.com/incidents/utF3FMFdQfwBzJcGG6vf",
+  "duration_minutes": 142,
+  "impact": "Timeouts, errors and high latency hit 26 products in us-west1 for about two and a half hours, and some services took longer to fully recover.",
+  "services": [
+    "compute-engine",
+    "gke",
+    "cloud-storage",
+    "persistent-disk",
+    "iam",
+    "bigquery",
+    "cloud-sql",
+    "pub-sub",
+    "cloud-run",
+    "cloud-kms",
+    "filestore"
+  ],
+  "trigger": "maintenance_operation",
+  "root_cause": "capacity_exhaustion",
+  "contributing_factors": [
+    "hidden_coupling"
+  ],
+  "detection": "automated_alert",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "traffic_shed",
+    "other"
+  ],
+  "lessons": [
+    "Maintenance that removes network capacity needs a pre-check that the remaining paths can carry the load.",
+    "Automatic rerouting should be tested against sudden, large capacity losses.",
+    "Shared consensus and metadata layers turn a network squeeze into a multi-product outage."
+  ],
+  "tags": [
+    "network",
+    "fiber",
+    "spanner",
+    "congestion"
+  ],
+  "added": "2026-12-22"
+}

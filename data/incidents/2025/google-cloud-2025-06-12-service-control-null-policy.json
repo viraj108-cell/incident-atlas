@@ -1,0 +1,48 @@
+{
+  "id": "google-cloud-2025-06-12-service-control-null-policy",
+  "organization": "Google Cloud",
+  "title": "Blank fields in a replicated quota policy crash-looped Service Control worldwide",
+  "incident_date": "2025-06-12",
+  "published_date": "2025-06-13",
+  "source_url": "https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW",
+  "duration_minutes": 180,
+  "impact": "External API calls to dozens of Google Cloud and Workspace products returned 503 errors globally for about three hours, with us-central1 slowest to recover and some backlogs lasting into the evening.",
+  "services": [
+    "service-control",
+    "cloud-run",
+    "spanner",
+    "bigquery",
+    "compute-engine",
+    "cloud-storage",
+    "iam",
+    "cloud-logging",
+    "cloud-monitoring",
+    "workspace"
+  ],
+  "trigger": "config_change",
+  "root_cause": "software_bug",
+  "contributing_factors": [
+    "insufficient_validation",
+    "global_rollout",
+    "tooling_unavailable_during_incident"
+  ],
+  "detection": "unknown",
+  "time_to_detect_minutes": 2,
+  "mitigation": [
+    "other",
+    "traffic_shed",
+    "failover"
+  ],
+  "lessons": [
+    "New code paths should sit behind a flag and fail open on unexpected data instead of crashing.",
+    "Globally replicated policy data needs staged propagation and validation, the same as code.",
+    "Mass restarts need randomized backoff or they overload the shared database they all hit."
+  ],
+  "tags": [
+    "spanner",
+    "null-pointer",
+    "kill-switch",
+    "global"
+  ],
+  "added": "2026-12-22"
+}

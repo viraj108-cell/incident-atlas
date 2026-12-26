@@ -1,0 +1,50 @@
+{
+  "id": "google-cloud-2026-10-20-europe-west2-power-loss",
+  "organization": "Google Cloud",
+  "title": "Utility cable fault and a miswired generator PLC took a europe-west2 zone offline",
+  "incident_date": "2026-10-20",
+  "published_date": "2026-11-04",
+  "source_url": "https://status.cloud.google.com/incidents/Xs2XTHzAVC9YnafnPyzj",
+  "duration_minutes": 368,
+  "impact": "Zone europe-west2-b lost power and failover load spread latency and errors to about 45 products across the London region for roughly six hours, with some databases recovering hours later.",
+  "services": [
+    "compute-engine",
+    "gke",
+    "cloud-sql",
+    "bigquery",
+    "dataflow",
+    "pub-sub",
+    "alloydb",
+    "apigee",
+    "memorystore",
+    "persistent-disk",
+    "cloud-storage",
+    "looker"
+  ],
+  "trigger": "hardware_failure",
+  "root_cause": "bad_config",
+  "contributing_factors": [
+    "capacity_planning",
+    "hidden_coupling"
+  ],
+  "detection": "automated_alert",
+  "time_to_detect_minutes": 4,
+  "mitigation": [
+    "traffic_shed",
+    "dependency_recovered",
+    "restart",
+    "other"
+  ],
+  "lessons": [
+    "Generator-start sensing must watch the feeds that actually power the hall, not points upstream of open breakers.",
+    "Running on one utility feed during repairs leaves only minutes of UPS between a cable fault and a dark zone.",
+    "Surviving zones need spare capacity, or zonal failover turns into a regional outage."
+  ],
+  "tags": [
+    "power",
+    "plc",
+    "ups",
+    "zonal-outage"
+  ],
+  "added": "2026-12-22"
+}

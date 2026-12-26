@@ -1,0 +1,42 @@
+{
+  "id": "cloudflare-2025-09-12-tenant-service-overload",
+  "organization": "Cloudflare",
+  "title": "Dashboard request loop and a Tenant Service deploy knocked out API authorization",
+  "incident_date": "2025-09-12",
+  "published_date": "2025-09-13",
+  "source_url": "https://blog.cloudflare.com/deep-dive-into-cloudflares-sept-12-dashboard-and-api-outage/",
+  "duration_minutes": 75,
+  "impact": "The Cloudflare dashboard and many APIs were down or degraded for about 75 minutes; CDN and edge traffic were unaffected.",
+  "services": [
+    "dashboard",
+    "api",
+    "tenant-service"
+  ],
+  "trigger": "deploy",
+  "root_cause": "software_bug",
+  "contributing_factors": [
+    "capacity_planning",
+    "slow_rollback",
+    "lack_of_rate_limiting"
+  ],
+  "detection": "automated_alert",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "scale_up",
+    "traffic_shed",
+    "rollback",
+    "hotfix_deploy"
+  ],
+  "lessons": [
+    "Deploys of critical control-plane services should roll back automatically on error signals.",
+    "Jitter client retries so a service restart doesn't bring every client back at once.",
+    "Mark retried requests so a client loop is easy to tell apart from real demand."
+  ],
+  "tags": [
+    "react",
+    "kubernetes",
+    "control-plane",
+    "thundering-herd"
+  ],
+  "added": "2026-12-22"
+}

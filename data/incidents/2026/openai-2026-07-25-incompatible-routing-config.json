@@ -1,0 +1,37 @@
+{
+  "id": "openai-2026-07-25-incompatible-routing-config",
+  "organization": "OpenAI",
+  "title": "Config incompatible with a service version broke auth; a deploy bug reapplied it",
+  "incident_date": "2026-07-25",
+  "published_date": null,
+  "source_url": "https://status.openai.com/incidents/01KYCGY017EG43XZS6GFVXA8VH/write-up",
+  "duration_minutes": 179,
+  "impact": "ChatGPT, the API platform and Codex had intermittent errors in two windows over about three hours, disrupting sign-in, conversations and image generation.",
+  "services": [
+    "chatgpt",
+    "api",
+    "codex",
+    "authentication"
+  ],
+  "trigger": "config_change",
+  "root_cause": "bad_config",
+  "contributing_factors": [
+    "insufficient_validation"
+  ],
+  "detection": "unknown",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "config_revert"
+  ],
+  "lessons": [
+    "Validate config changes against the service versions that will consume them.",
+    "A deployment block is only useful if automation can't reapply the change it blocks.",
+    "Longer bake times and health gates catch config regressions before they reach every user."
+  ],
+  "tags": [
+    "deployment-system",
+    "authentication",
+    "recurrence"
+  ],
+  "added": "2026-12-22"
+}

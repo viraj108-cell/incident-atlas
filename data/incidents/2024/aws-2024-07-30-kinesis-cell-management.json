@@ -1,0 +1,42 @@
+{
+  "id": "aws-2024-07-30-kinesis-cell-management",
+  "organization": "AWS",
+  "title": "Kinesis cell manager mishandled a cell of tiny shards, overloading connection setup",
+  "incident_date": "2024-07-30",
+  "published_date": null,
+  "source_url": "https://aws.amazon.com/message/073024/",
+  "duration_minutes": 412,
+  "impact": "One us-east-1 Kinesis Data Streams cell had high errors and latency for about seven hours, disrupting CloudWatch Logs, Firehose, S3 event delivery, ECS, Lambda and Redshift, with backlogs draining over the next two days.",
+  "services": [
+    "kinesis",
+    "cloudwatch-logs",
+    "firehose",
+    "s3",
+    "ecs",
+    "lambda",
+    "redshift",
+    "glue"
+  ],
+  "trigger": "deploy",
+  "root_cause": "software_bug",
+  "contributing_factors": [
+    "capacity_planning"
+  ],
+  "detection": "unknown",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "traffic_shed",
+    "scale_up"
+  ],
+  "lessons": [
+    "Health reports whose size grows with shard count can make healthy hosts look dead.",
+    "Placement logic needs testing against extreme workload shapes, not just typical ones.",
+    "Have load-shedding tools ready before an incident rather than improvising them during one."
+  ],
+  "tags": [
+    "kinesis",
+    "cell-architecture",
+    "us-east-1"
+  ],
+  "added": "2026-12-22"
+}
