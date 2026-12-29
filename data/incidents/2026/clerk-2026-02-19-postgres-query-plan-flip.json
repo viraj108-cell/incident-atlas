@@ -1,0 +1,41 @@
+{
+  "id": "clerk-2026-02-19-postgres-query-plan-flip",
+  "organization": "Clerk",
+  "title": "Auto-ANALYZE sampled only NULLs and flipped a hot query to a plan that swamped Postgres",
+  "incident_date": "2026-02-19",
+  "published_date": "2026-02-19",
+  "source_url": "https://clerk.com/blog/2026-02-19-system-outage-postmortem",
+  "duration_minutes": 90,
+  "impact": "Over 95% of requests got 429s for about 90 minutes; a failover restored access to customer apps after an hour, but sign-in and account APIs stayed down until the plan was fixed.",
+  "services": [
+    "postgres",
+    "session-api",
+    "sign-in",
+    "account-management"
+  ],
+  "trigger": "maintenance_operation",
+  "root_cause": "bad_config",
+  "contributing_factors": [
+    "untested_failover",
+    "missing_monitoring",
+    "documentation_gap"
+  ],
+  "detection": "unknown",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "failover",
+    "other"
+  ],
+  "lessons": [
+    "Alert on query plan changes directly, not only on downstream symptoms.",
+    "Failover should trigger when the origin is degraded, not only when it's down.",
+    "Raise statistics targets on columns where a tiny non-NULL share matters."
+  ],
+  "tags": [
+    "postgres",
+    "query-planner",
+    "statistics",
+    "429"
+  ],
+  "added": "2026-12-29"
+}

@@ -1,0 +1,42 @@
+{
+  "id": "github-2026-10-07-db-router-stale-records",
+  "organization": "GitHub",
+  "title": "New database-routing machine with stale records sent writes to retired servers",
+  "incident_date": "2026-10-07",
+  "published_date": "2026-11-12",
+  "source_url": "https://github.blog/news-insights/company-news/github-availability-report-october-2026/",
+  "duration_minutes": null,
+  "impact": "Two windows of write failures hit pushes, sign-in, PR and issue updates and API writes, peaking above 9% and reaching more than 12,000 organizations; no data was lost.",
+  "services": [
+    "git",
+    "api",
+    "pull-requests",
+    "issues",
+    "actions",
+    "codespaces",
+    "copilot"
+  ],
+  "trigger": "maintenance_operation",
+  "root_cause": "bad_config",
+  "contributing_factors": [
+    "insufficient_validation",
+    "stale_cache"
+  ],
+  "detection": "automated_alert",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "failover",
+    "other"
+  ],
+  "lessons": [
+    "Fully remove retired database servers from routing records before swapping machines.",
+    "Automated maintenance must honor a pause during an incident.",
+    "Validate routing settings before a newly elected leader publishes them."
+  ],
+  "tags": [
+    "database-routing",
+    "leader-election",
+    "writes"
+  ],
+  "added": "2026-12-29"
+}
