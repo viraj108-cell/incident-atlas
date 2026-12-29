@@ -1,0 +1,41 @@
+{
+  "id": "cloudflare-2025-02-06-r2-gateway-disabled-abuse",
+  "organization": "Cloudflare",
+  "title": "Phishing takedown disabled the production R2 gateway instead of one bucket",
+  "incident_date": "2025-02-06",
+  "published_date": "2025-02-07",
+  "source_url": "https://blog.cloudflare.com/cloudflare-incident-on-february-6-2025/",
+  "duration_minutes": 59,
+  "impact": "Every R2 read and write failed for 59 minutes, which also broke Stream and Images and most Vectorize operations; stored data was not lost or corrupted.",
+  "services": [
+    "r2",
+    "stream",
+    "images",
+    "vectorize",
+    "log-delivery"
+  ],
+  "trigger": "maintenance_operation",
+  "root_cause": "operator_error",
+  "contributing_factors": [
+    "insufficient_validation",
+    "tooling_unavailable_during_incident",
+    "manual_process"
+  ],
+  "detection": "automated_alert",
+  "time_to_detect_minutes": 3,
+  "mitigation": [
+    "other"
+  ],
+  "lessons": [
+    "Abuse tooling must refuse to disable services owned by internal accounts.",
+    "Admin tools used for recovery can't depend on the service they recover.",
+    "Disabling a whole product should need two people to approve."
+  ],
+  "tags": [
+    "r2",
+    "abuse-remediation",
+    "admin-tooling",
+    "guardrails"
+  ],
+  "added": "2026-12-29"
+}

@@ -1,0 +1,42 @@
+{
+  "id": "azure-2026-12-14-west-europe-dns-resolver-regression",
+  "organization": "Microsoft Azure",
+  "title": "Resolver release regression caused DNS failures across many West Europe services",
+  "incident_date": "2026-12-14",
+  "published_date": null,
+  "source_url": "https://azure.status.microsoft/en-us/status/history/?trackingId=JR7S-M18",
+  "duration_minutes": 305,
+  "impact": "For about five hours, services in West Europe saw intermittent DNS failures and timeouts, mainly for Private DNS zones with internet fallback; public zones were unaffected.",
+  "services": [
+    "azure-dns",
+    "private-dns",
+    "app-service",
+    "aks",
+    "entra-id",
+    "storage",
+    "virtual-machines"
+  ],
+  "trigger": "deploy",
+  "root_cause": "software_bug",
+  "contributing_factors": [
+    "insufficient_validation"
+  ],
+  "detection": "automated_alert",
+  "time_to_detect_minutes": 10,
+  "mitigation": [
+    "failover",
+    "other"
+  ],
+  "lessons": [
+    "Regression tests should cover flag combinations under realistic load.",
+    "When one resolver stack fails, retrying clients can overwhelm the healthy one.",
+    "Correlated monitoring across resolver stacks shortens diagnosis."
+  ],
+  "tags": [
+    "dns",
+    "resolver",
+    "cache",
+    "regression"
+  ],
+  "added": "2026-12-29"
+}

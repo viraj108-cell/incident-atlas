@@ -16,5 +16,7 @@ Backfill (older incidents, to keep each batch full):
 - https://k8s.af/ (Kubernetes failure stories)
 - https://github.com/upgundecha/howtheysre
 - Older posts on the blogs above
+- Clerk blog postmortems: https://clerk.com/blog (posts titled "... outage postmortem")
+- Redocly engineering blog: https://redocly.com/blog
 
 Add useful new sources to this file when you find them.

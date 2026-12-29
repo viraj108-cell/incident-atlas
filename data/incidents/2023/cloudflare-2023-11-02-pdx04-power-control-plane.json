@@ -1,0 +1,46 @@
+{
+  "id": "cloudflare-2023-11-02-pdx04-power-control-plane",
+  "organization": "Cloudflare",
+  "title": "Power loss at one Oregon data center took down the control plane and analytics",
+  "incident_date": "2023-11-02",
+  "published_date": "2023-11-04",
+  "source_url": "https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/",
+  "duration_minutes": 2441,
+  "impact": "The dashboard, API and analytics were degraded for about 40 hours, and raw logs were unavailable for most customers; network and security traffic kept flowing, but some log data was lost for good.",
+  "services": [
+    "dashboard",
+    "api",
+    "analytics",
+    "logs",
+    "stream"
+  ],
+  "trigger": "hardware_failure",
+  "root_cause": "single_point_of_failure",
+  "contributing_factors": [
+    "untested_failover",
+    "hidden_coupling",
+    "lack_of_rate_limiting",
+    "manual_process"
+  ],
+  "detection": "automated_alert",
+  "time_to_detect_minutes": 0,
+  "mitigation": [
+    "failover",
+    "traffic_shed",
+    "dependency_recovered"
+  ],
+  "lessons": [
+    "Test losing an entire core facility, not just single systems inside it.",
+    "Don't ship a product to GA until it runs on the HA cluster with a tested DR plan.",
+    "Rate-limit clients during failover so retries don't flood the DR site."
+  ],
+  "tags": [
+    "power",
+    "data-center",
+    "disaster-recovery",
+    "kafka",
+    "clickhouse",
+    "code-orange"
+  ],
+  "added": "2026-12-29"
+}

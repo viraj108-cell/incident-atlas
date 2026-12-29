@@ -1,0 +1,44 @@
+{
+  "id": "cloudflare-2025-06-12-workers-kv-storage-provider",
+  "organization": "Cloudflare",
+  "title": "Third-party storage outage behind Workers KV took down Access, WARP and more",
+  "incident_date": "2025-06-12",
+  "published_date": "2025-06-12",
+  "source_url": "https://blog.cloudflare.com/cloudflare-service-outage-june-12-2025/",
+  "duration_minutes": null,
+  "impact": "For about two and a half hours, KV cold reads and writes failed, so every Access identity login, all Workers AI inference and most Stream and Pages requests failed. Core CDN, DNS and WAF were not directly hit.",
+  "services": [
+    "workers-kv",
+    "access",
+    "warp",
+    "gateway",
+    "workers-ai",
+    "stream",
+    "pages",
+    "turnstile"
+  ],
+  "trigger": "dependency_failure",
+  "root_cause": "single_point_of_failure",
+  "contributing_factors": [
+    "hidden_coupling"
+  ],
+  "detection": "internal_report",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "traffic_shed",
+    "dependency_recovered",
+    "other"
+  ],
+  "lessons": [
+    "A coreless design still fails if one central store is the source of truth.",
+    "Products built on shared storage should degrade gracefully when it fails.",
+    "Re-enable dependents gradually so cache refill doesn't overload the system."
+  ],
+  "tags": [
+    "kv",
+    "third-party",
+    "blast-radius",
+    "kill-switch"
+  ],
+  "added": "2026-12-29"
+}

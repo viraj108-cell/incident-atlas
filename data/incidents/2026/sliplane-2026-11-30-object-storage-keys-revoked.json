@@ -1,0 +1,39 @@
+{
+  "id": "sliplane-2026-11-30-object-storage-keys-revoked",
+  "organization": "Sliplane",
+  "title": "Storage provider revoked every S3 key after a breach, cutting off object storage for 46h",
+  "incident_date": "2026-11-30",
+  "published_date": "2026-12-03",
+  "source_url": "https://sliplane.io/blog/object-storage-outage-postmortem",
+  "duration_minutes": 2745,
+  "impact": "No customer could use object storage or create keys and buckets for almost two days; uncached registry pulls and GitHub deploys also failed for 14 minutes. No stored data was lost.",
+  "services": [
+    "object-storage",
+    "docker-registry",
+    "deploys"
+  ],
+  "trigger": "dependency_failure",
+  "root_cause": "dependency_outage",
+  "contributing_factors": [
+    "hidden_coupling"
+  ],
+  "detection": "automated_alert",
+  "time_to_detect_minutes": 0,
+  "mitigation": [
+    "failover",
+    "dependency_recovered",
+    "other"
+  ],
+  "lessons": [
+    "Keep critical data like the registry and backups duplicated across more than one provider.",
+    "Components that only cache from S3 should keep working when S3 disappears.",
+    "Vendor choice includes how the vendor communicates during an incident."
+  ],
+  "tags": [
+    "s3",
+    "third-party",
+    "key-revocation",
+    "vendor-communication"
+  ],
+  "added": "2026-12-29"
+}

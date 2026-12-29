@@ -1,0 +1,38 @@
+{
+  "id": "redocly-2026-01-14-rabbitmq-redelivery-loop",
+  "organization": "Redocly",
+  "title": "Failing cleanup job looped forever in RabbitMQ and cascaded into an API outage",
+  "incident_date": "2026-01-14",
+  "published_date": null,
+  "source_url": "https://redocly.com/blog/jan-2026-outage-postmortem",
+  "duration_minutes": 60,
+  "impact": "The API, and with it authentication and authenticated customer projects, was down for about an hour of a roughly 3.5-hour incident; no data was lost.",
+  "services": [
+    "api",
+    "authentication",
+    "rabbitmq",
+    "database",
+    "secrets-engine"
+  ],
+  "trigger": "maintenance_operation",
+  "root_cause": "retry_storm",
+  "contributing_factors": [
+    "lack_of_rate_limiting",
+    "hidden_coupling"
+  ],
+  "detection": "unknown",
+  "time_to_detect_minutes": null,
+  "mitigation": [],
+  "lessons": [
+    "Every queue consumer needs exponential backoff and a retry cap.",
+    "Revoke short-lived database roles fast enough that they can't pile up.",
+    "Keep authentication out of the core API so one crash doesn't lock everyone out."
+  ],
+  "tags": [
+    "rabbitmq",
+    "retries",
+    "oom",
+    "vault"
+  ],
+  "added": "2026-12-29"
+}
