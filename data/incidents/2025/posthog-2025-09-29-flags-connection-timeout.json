@@ -1,0 +1,38 @@
+{
+  "id": "posthog-2025-09-29-flags-connection-timeout",
+  "organization": "PostHog",
+  "title": "Shorter DB connect timeout plus unbounded retries took down US feature flags",
+  "incident_date": "2025-09-29",
+  "published_date": "2025-09-29",
+  "source_url": "https://posthog.com/handbook/company/post-mortems/2025-09-29-flags-is-down.md",
+  "duration_minutes": 108,
+  "impact": "About 78% of US flag evaluation requests returned 504s for nearly two hours, including read-only flags that never touch the writer database.",
+  "services": [
+    "feature-flags"
+  ],
+  "trigger": "deploy",
+  "root_cause": "bad_config",
+  "contributing_factors": [
+    "slow_rollback",
+    "tooling_unavailable_during_incident",
+    "hidden_coupling"
+  ],
+  "detection": "unknown",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "config_revert"
+  ],
+  "lessons": [
+    "Keep timeouts in runtime config so they change without a deploy.",
+    "Retries need backoff and circuit breakers when the database is already stressed.",
+    "Test rollback tooling permissions before an incident needs them."
+  ],
+  "tags": [
+    "timeouts",
+    "retries",
+    "kubernetes",
+    "health-probes",
+    "argocd"
+  ],
+  "added": "2026-12-30"
+}

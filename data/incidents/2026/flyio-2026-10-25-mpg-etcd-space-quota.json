@@ -1,0 +1,38 @@
+{
+  "id": "flyio-2026-10-25-mpg-etcd-space-quota",
+  "organization": "Fly.io",
+  "title": "Maintenance wave filled etcd past its quota and froze the IAD Postgres control plane",
+  "incident_date": "2026-10-25",
+  "published_date": null,
+  "source_url": "https://fly.io/infra-log/#mpg-control-plane-read-only",
+  "duration_minutes": null,
+  "impact": "Managed Postgres databases kept serving traffic, but resizes, plan changes and other control-plane operations in IAD failed for a couple of hours, and some clusters stuck mid-update.",
+  "services": [
+    "managed-postgres",
+    "etcd"
+  ],
+  "trigger": "maintenance_operation",
+  "root_cause": "capacity_exhaustion",
+  "contributing_factors": [
+    "missing_monitoring",
+    "capacity_planning"
+  ],
+  "detection": "automated_alert",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "scale_up",
+    "other"
+  ],
+  "lessons": [
+    "Bulk reconcile runs can bloat etcd history faster than compaction keeps up.",
+    "Alert on etcd size against quota well before writes are refused.",
+    "Leave disk headroom so a defrag can run when the store is full."
+  ],
+  "tags": [
+    "etcd",
+    "quota",
+    "postgres",
+    "control-plane"
+  ],
+  "added": "2026-12-30"
+}

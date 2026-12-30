@@ -1,0 +1,35 @@
+{
+  "id": "github-2026-09-28-copilot-review-results-missing",
+  "organization": "GitHub",
+  "title": "Upstream change withheld full results, leaving Copilot code reviews stuck",
+  "incident_date": "2026-09-28",
+  "published_date": "2026-10-14",
+  "source_url": "https://github.blog/news-insights/company-news/github-availability-report-september-2026/",
+  "duration_minutes": null,
+  "impact": "Copilot code reviews hung in a reviewing state for 30 minutes to 2 hours, worst in data-residency regions; jobs reported success even though no review was posted.",
+  "services": [
+    "copilot-code-review"
+  ],
+  "trigger": "deploy",
+  "root_cause": "software_bug",
+  "contributing_factors": [
+    "missing_monitoring",
+    "hidden_coupling"
+  ],
+  "detection": "automated_alert",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "rollback"
+  ],
+  "lessons": [
+    "A job that reports success should be checked against what it actually delivered.",
+    "Changes to a shared result producer need tests for every downstream consumer.",
+    "Failed reviews should retry on their own instead of waiting for users."
+  ],
+  "tags": [
+    "copilot",
+    "data-residency",
+    "silent-failure"
+  ],
+  "added": "2026-12-30"
+}

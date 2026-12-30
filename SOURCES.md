@@ -16,5 +16,8 @@ Backfill (older incidents, to keep each batch full):
 - https://k8s.af/ (Kubernetes failure stories)
 - https://github.com/upgundecha/howtheysre
 - Older posts on the blogs above
+- Fly.io infra log, one anchored write-up per incident: https://fly.io/infra-log/
+- PostHog public post-mortems: https://posthog.com/handbook/company/post-mortems
+- Honeycomb incident reports: https://www.honeycomb.io/category/incident-response
 
 Add useful new sources to this file when you find them.

@@ -1,0 +1,41 @@
+{
+  "id": "github-2026-09-13-cleanup-job-db-connections",
+  "organization": "GitHub",
+  "title": "Background cleanup job ran a shared primary database out of connections",
+  "incident_date": "2026-09-13",
+  "published_date": "2026-10-14",
+  "source_url": "https://github.blog/news-insights/company-news/github-availability-report-september-2026/",
+  "duration_minutes": 88,
+  "impact": "Issue and pull request pages, API calls, token creation, signups and Actions workflow starts failed or stalled; nearly all web issue creation failed during the window.",
+  "services": [
+    "issues",
+    "pull-requests",
+    "api",
+    "actions",
+    "signup"
+  ],
+  "trigger": "maintenance_operation",
+  "root_cause": "capacity_exhaustion",
+  "contributing_factors": [
+    "insufficient_validation",
+    "lack_of_rate_limiting"
+  ],
+  "detection": "automated_alert",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "traffic_shed",
+    "other"
+  ],
+  "lessons": [
+    "Throttle background jobs on primary database load, not only replica lag.",
+    "Give database calls short timeouts so slow queries can't hold connections.",
+    "Retry loops around writes can keep a saturated database pinned."
+  ],
+  "tags": [
+    "database",
+    "connection-pool",
+    "background-job",
+    "retries"
+  ],
+  "added": "2026-12-30"
+}

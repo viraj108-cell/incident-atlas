@@ -1,0 +1,34 @@
+{
+  "id": "flyio-2026-10-08-lhr-edge-bgp",
+  "organization": "Fly.io",
+  "title": "London edges retired before replacements were announcing BGP routes",
+  "incident_date": "2026-10-08",
+  "published_date": null,
+  "source_url": "https://fly.io/infra-log/#london-bgp-outage",
+  "duration_minutes": 15,
+  "impact": "Inbound connectivity through the LHR edge servers was lost for about 15 minutes.",
+  "services": [
+    "edge"
+  ],
+  "trigger": "infrastructure_change",
+  "root_cause": "routing",
+  "contributing_factors": [
+    "insufficient_validation"
+  ],
+  "detection": "unknown",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "rollback"
+  ],
+  "lessons": [
+    "Confirm new edges are advertising routes before draining old ones.",
+    "A health check that passes without working BGP is worse than none."
+  ],
+  "tags": [
+    "bgp",
+    "edge",
+    "health-check",
+    "decommission"
+  ],
+  "added": "2026-12-30"
+}
