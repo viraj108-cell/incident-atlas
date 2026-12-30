@@ -1,0 +1,36 @@
+{
+  "id": "flyio-2026-10-12-sprites-expired-ecdsa-cert",
+  "organization": "Fly.io",
+  "title": "Expired ECDSA certificate took down sprites.app when the proxy skipped its RSA fallback",
+  "incident_date": "2026-10-12",
+  "published_date": null,
+  "source_url": "https://fly.io/infra-log/#expired-tls-certificate",
+  "duration_minutes": 75,
+  "impact": "Hosted Sprites on *.sprites.app were unreachable for about 75 minutes.",
+  "services": [
+    "sprites",
+    "fly-proxy"
+  ],
+  "trigger": "certificate_expiry",
+  "root_cause": "software_bug",
+  "contributing_factors": [
+    "missing_monitoring"
+  ],
+  "detection": "unknown",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "other"
+  ],
+  "lessons": [
+    "Fallback logic should treat an expired certificate like a missing one.",
+    "Certificate renewal failures need their own alert.",
+    "New public surfaces need uptime checks from launch."
+  ],
+  "tags": [
+    "tls",
+    "certificates",
+    "proxy",
+    "ecdsa"
+  ],
+  "added": "2026-12-30"
+}

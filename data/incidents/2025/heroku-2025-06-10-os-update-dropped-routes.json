@@ -1,0 +1,42 @@
+{
+  "id": "heroku-2025-06-10-os-update-dropped-routes",
+  "organization": "Heroku",
+  "title": "Unblocked automatic OS update restarted networking and wiped dyno routes",
+  "incident_date": "2025-06-10",
+  "published_date": "2025-06-15",
+  "source_url": "https://www.heroku.com/blog/summary-of-june-10-outage/",
+  "duration_minutes": 1430,
+  "impact": "For about a day, logins were intermittent, apps failed, and most Private Space dynos lost outbound HTTP; the status page was also affected, so updates went out late.",
+  "services": [
+    "dynos",
+    "private-spaces",
+    "dashboard",
+    "status-page",
+    "heroku-connect"
+  ],
+  "trigger": "maintenance_operation",
+  "root_cause": "bad_config",
+  "contributing_factors": [
+    "circular_dependency",
+    "tooling_unavailable_during_incident",
+    "hidden_coupling"
+  ],
+  "detection": "automated_alert",
+  "time_to_detect_minutes": 0,
+  "mitigation": [
+    "restart",
+    "other"
+  ],
+  "lessons": [
+    "Block unplanned package updates on production hosts.",
+    "Routes applied only at boot vanish when a service restarts.",
+    "Status and incident tooling must not share fate with the platform."
+  ],
+  "tags": [
+    "os-update",
+    "networking",
+    "routes",
+    "status-page"
+  ],
+  "added": "2026-12-30"
+}

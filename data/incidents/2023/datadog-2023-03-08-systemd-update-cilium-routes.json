@@ -1,0 +1,43 @@
+{
+  "id": "datadog-2023-03-08-systemd-update-cilium-routes",
+  "organization": "Datadog",
+  "title": "Automatic systemd security update deleted Cilium routes across five regions",
+  "incident_date": "2023-03-08",
+  "published_date": "2023-05-16",
+  "source_url": "https://datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue",
+  "duration_minutes": 1615,
+  "impact": "Tens of thousands of nodes dropped offline, so the web app, APIs and monitors were unavailable in US1, EU1, US3, US4 and US5 for over a day; historical data backfill took another day.",
+  "services": [
+    "web-app",
+    "api",
+    "monitors",
+    "ingestion"
+  ],
+  "trigger": "maintenance_operation",
+  "root_cause": "bad_config",
+  "contributing_factors": [
+    "global_rollout",
+    "hidden_coupling",
+    "insufficient_validation"
+  ],
+  "detection": "automated_alert",
+  "time_to_detect_minutes": 0,
+  "mitigation": [
+    "scale_up",
+    "restart",
+    "other"
+  ],
+  "lessons": [
+    "Turn off legacy auto-update channels in base images.",
+    "A shared OS update window can hit isolated regions at the same moment.",
+    "Test running degraded at full-fleet scale, not just single-node failures."
+  ],
+  "tags": [
+    "systemd",
+    "cilium",
+    "kubernetes",
+    "os-update",
+    "multi-region"
+  ],
+  "added": "2026-12-30"
+}

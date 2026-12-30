@@ -1,0 +1,44 @@
+{
+  "id": "posthog-2025-11-11-persons-toast-oid-exhaustion",
+  "organization": "PostHog",
+  "title": "Postgres OID exhaustion on the Persons table slowed US ingestion for three days",
+  "incident_date": "2025-11-11",
+  "published_date": "2025-11-15",
+  "source_url": "https://posthog.com/handbook/company/post-mortems/2025-11-15-persons-db-migration.md",
+  "duration_minutes": 4260,
+  "impact": "US Cloud ingestion lagged by minutes to about two days, so recent analytics, person-based flags, experiments and CDP destinations were delayed; no data was lost.",
+  "services": [
+    "ingestion",
+    "persons-db",
+    "feature-flags",
+    "experiments",
+    "cdp"
+  ],
+  "trigger": "unknown",
+  "root_cause": "capacity_exhaustion",
+  "contributing_factors": [
+    "missing_monitoring",
+    "hidden_coupling",
+    "documentation_gap"
+  ],
+  "detection": "unknown",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "hotfix_deploy",
+    "scale_up",
+    "other"
+  ],
+  "lessons": [
+    "Monitor engine-level limits such as TOAST size and OID use, not just CPU and IOPS.",
+    "Keep runbooks for deciding between migrating and repairing in place.",
+    "Name backups for customer communication during long incidents."
+  ],
+  "tags": [
+    "postgres",
+    "toast",
+    "oid",
+    "ingestion",
+    "kafka"
+  ],
+  "added": "2026-12-30"
+}
