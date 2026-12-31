@@ -1,0 +1,42 @@
+{
+  "id": "discord-2026-03-25-voice-syncer-cascade",
+  "organization": "Discord",
+  "title": "Pod resize dropped sessions; reconnect storm backed up voice syncers and broke calls",
+  "incident_date": "2026-03-25",
+  "published_date": "2026-04-29",
+  "source_url": "https://discord.com/blog/behind-the-scenes-of-the-3-25-26-voice-outage",
+  "duration_minutes": 197,
+  "impact": "For over three hours most users could not start or join voice and video calls, which stuck on 'Awaiting Endpoint'.",
+  "services": [
+    "voice",
+    "video",
+    "gateway",
+    "sessions"
+  ],
+  "trigger": "infrastructure_change",
+  "root_cause": "cascading_failure",
+  "contributing_factors": [
+    "lack_of_rate_limiting",
+    "hidden_coupling",
+    "missing_monitoring"
+  ],
+  "detection": "automated_alert",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "restart",
+    "scale_up",
+    "other"
+  ],
+  "lessons": [
+    "Block scale-downs until pods have handed off their work.",
+    "Health-check refresh shouldn't share a bottleneck with request traffic.",
+    "Retune rate limits after a migration changes the load shape."
+  ],
+  "tags": [
+    "kubernetes",
+    "elixir",
+    "etcd",
+    "reconnect-storm"
+  ],
+  "added": "2026-12-31"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "linear-2026-03-24-permission-filter-skipped",
+  "organization": "Linear",
+  "title": "Variable shadowing bug skipped permission checks and exposed private-team data",
+  "incident_date": "2026-03-24",
+  "published_date": "2026-04-06",
+  "source_url": "https://linear.app/now/linear-incident-on-mar-24th-2026",
+  "duration_minutes": 63,
+  "impact": "For about an hour, workspace members and guests could see private-team issues, comments and documents through clients, digest emails and the API; nothing left the workspace.",
+  "services": [
+    "api",
+    "notifications",
+    "sync"
+  ],
+  "trigger": "deploy",
+  "root_cause": "software_bug",
+  "contributing_factors": [
+    "insufficient_validation"
+  ],
+  "detection": "unknown",
+  "time_to_detect_minutes": 63,
+  "mitigation": [
+    "rollback",
+    "other"
+  ],
+  "lessons": [
+    "Test the disabled path of a feature-gated optimization, not just the enabled one.",
+    "Authorization code deserves its own pre-deploy review."
+  ],
+  "tags": [
+    "security",
+    "authorization",
+    "data-exposure"
+  ],
+  "added": "2026-12-31"
+}

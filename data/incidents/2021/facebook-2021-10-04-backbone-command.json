@@ -1,0 +1,39 @@
+{
+  "id": "facebook-2021-10-04-backbone-command",
+  "organization": "Facebook",
+  "title": "Maintenance command cut the whole backbone; audit tool bug failed to stop it",
+  "incident_date": "2021-10-04",
+  "published_date": "2021-10-05",
+  "source_url": "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/",
+  "duration_minutes": null,
+  "impact": "All Facebook data centers dropped off the backbone and DNS withdrew its routes, so the platforms were unreachable worldwide.",
+  "services": [
+    "backbone",
+    "dns",
+    "data-centers"
+  ],
+  "trigger": "maintenance_operation",
+  "root_cause": "software_bug",
+  "contributing_factors": [
+    "insufficient_validation",
+    "tooling_unavailable_during_incident",
+    "hidden_coupling"
+  ],
+  "detection": "unknown",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "other"
+  ],
+  "lessons": [
+    "Change-audit tools are part of the blast radius and need testing.",
+    "Plan for remote tooling being gone when the network is.",
+    "Storm drills help bring load back safely."
+  ],
+  "tags": [
+    "bgp",
+    "dns",
+    "backbone",
+    "physical-access"
+  ],
+  "added": "2026-12-31"
+}

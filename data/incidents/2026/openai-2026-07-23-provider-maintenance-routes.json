@@ -1,0 +1,36 @@
+{
+  "id": "openai-2026-07-23-provider-maintenance-routes",
+  "organization": "OpenAI",
+  "title": "Cloud provider maintenance pulled network routes, then its DDoS defenses dropped traffic",
+  "incident_date": "2026-07-23",
+  "published_date": null,
+  "source_url": "https://status.openai.com/incidents/01KY7SX5MYJ2BP51X5MXAPYX71/write-up",
+  "duration_minutes": 402,
+  "impact": "ChatGPT, the API, Codex and file features saw elevated errors and latency for most of a day as calls between services and dependencies failed or timed out.",
+  "services": [
+    "chatgpt",
+    "api",
+    "codex",
+    "file-search"
+  ],
+  "trigger": "dependency_failure",
+  "root_cause": "dependency_outage",
+  "contributing_factors": [],
+  "detection": "unknown",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "failover",
+    "dependency_recovered",
+    "other"
+  ],
+  "lessons": [
+    "Critical services need regional failover that works when the provider network breaks.",
+    "Watch shared provider limits on high-volume private links."
+  ],
+  "tags": [
+    "cloud-provider",
+    "network",
+    "ddos-protection"
+  ],
+  "added": "2026-12-31"
+}

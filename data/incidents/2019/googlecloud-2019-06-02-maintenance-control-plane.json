@@ -1,0 +1,42 @@
+{
+  "id": "googlecloud-2019-06-02-maintenance-control-plane",
+  "organization": "Google Cloud",
+  "title": "Maintenance automation descheduled network control plane jobs in several sites at once",
+  "incident_date": "2019-06-02",
+  "published_date": "2019-06-06",
+  "source_url": "https://status.cloud.google.com/incident/cloud-networking/19009",
+  "duration_minutes": 265,
+  "impact": "Heavy packet loss and errors across Compute Engine, Cloud Storage, Spanner, Pub/Sub and more in several US and South American regions; G Suite and YouTube were also hit.",
+  "services": [
+    "compute-engine",
+    "cloud-storage",
+    "cloud-spanner",
+    "pubsub",
+    "bigquery",
+    "cloud-vpn",
+    "cloud-interconnect"
+  ],
+  "trigger": "maintenance_operation",
+  "root_cause": "bad_config",
+  "contributing_factors": [
+    "insufficient_validation",
+    "hidden_coupling"
+  ],
+  "detection": "automated_alert",
+  "time_to_detect_minutes": 2,
+  "mitigation": [
+    "failover",
+    "other"
+  ],
+  "lessons": [
+    "Cluster management should refuse maintenance spanning many sites.",
+    "Persist network config so a rebuilt control plane comes back fast.",
+    "Longer fail-static windows buy time to recover."
+  ],
+  "tags": [
+    "network-control-plane",
+    "automation",
+    "bgp"
+  ],
+  "added": "2026-12-31"
+}
