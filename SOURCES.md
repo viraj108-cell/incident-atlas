@@ -16,5 +16,8 @@ Backfill (older incidents, to keep each batch full):
 - https://k8s.af/ (Kubernetes failure stories)
 - https://github.com/upgundecha/howtheysre
 - Older posts on the blogs above
+- OpenAI status write-ups (incident pages with a /write-up link): https://status.openai.com
+- Linear incident posts: https://linear.app/now
+- Discord engineering blog: https://discord.com/blog
 
 Add useful new sources to this file when you find them.

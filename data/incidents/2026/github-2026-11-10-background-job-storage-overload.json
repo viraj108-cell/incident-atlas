@@ -1,0 +1,39 @@
+{
+  "id": "github-2026-11-10-background-job-storage-overload",
+  "organization": "GitHub",
+  "title": "Changed background job redid finished work and overloaded repository storage servers",
+  "incident_date": "2026-11-10",
+  "published_date": "2026-12-09",
+  "source_url": "https://github.blog/news-insights/company-news/github-availability-report-november-2026/",
+  "duration_minutes": 105,
+  "impact": "Pull request and repository pages loaded slowly, Git fetches slowed, and up to about 7% of PR-triggered Actions events started late; some needed re-triggering.",
+  "services": [
+    "pull-requests",
+    "repositories",
+    "git",
+    "actions"
+  ],
+  "trigger": "unknown",
+  "root_cause": "software_bug",
+  "contributing_factors": [
+    "capacity_planning",
+    "lack_of_rate_limiting"
+  ],
+  "detection": "automated_alert",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "traffic_shed",
+    "other"
+  ],
+  "lessons": [
+    "Give heavy background jobs a fast off switch.",
+    "Cap how much backend capacity one job can take.",
+    "Keep storage headroom for unexpected job load."
+  ],
+  "tags": [
+    "background-jobs",
+    "storage",
+    "overload"
+  ],
+  "added": "2026-12-31"
+}

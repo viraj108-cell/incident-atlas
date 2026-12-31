@@ -1,0 +1,35 @@
+{
+  "id": "openai-2026-09-03-routing-config-misread",
+  "organization": "OpenAI",
+  "title": "Routing system misread a config update and stopped sending requests to healthy services",
+  "incident_date": "2026-09-03",
+  "published_date": null,
+  "source_url": "https://status.openai.com/incidents/01M1KWEDH417T2CF44YYHZDFCR/write-up",
+  "duration_minutes": 37,
+  "impact": "ChatGPT and Codex users got errors, including not-found responses, and some could not sign in or open published sites; returning traffic then overloaded some services.",
+  "services": [
+    "chatgpt",
+    "codex",
+    "login"
+  ],
+  "trigger": "config_change",
+  "root_cause": "software_bug",
+  "contributing_factors": [
+    "missing_monitoring"
+  ],
+  "detection": "unknown",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "config_revert"
+  ],
+  "lessons": [
+    "Keep last-known-good routes live while new routing config applies.",
+    "Spread returning traffic so recovering services aren't swamped.",
+    "Make off-hours alerts actually page someone."
+  ],
+  "tags": [
+    "routing",
+    "thundering-herd"
+  ],
+  "added": "2026-12-31"
+}

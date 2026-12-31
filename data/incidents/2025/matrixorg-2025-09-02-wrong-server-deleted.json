@@ -1,0 +1,38 @@
+{
+  "id": "matrixorg-2025-09-02-wrong-server-deleted",
+  "organization": "Matrix.org",
+  "title": "Disk maintenance went wrong and the wrong database server's data was deleted",
+  "incident_date": "2025-09-02",
+  "published_date": "2025-10-29",
+  "source_url": "https://matrix.org/blog/2025/10/post-mortem/",
+  "duration_minutes": 1455,
+  "impact": "The matrix.org homeserver was fully down for about a day while the database was restored from backups; no data was lost.",
+  "services": [
+    "homeserver",
+    "synapse",
+    "postgres"
+  ],
+  "trigger": "maintenance_operation",
+  "root_cause": "operator_error",
+  "contributing_factors": [
+    "manual_process"
+  ],
+  "detection": "automated_alert",
+  "time_to_detect_minutes": null,
+  "mitigation": [
+    "failover",
+    "other"
+  ],
+  "lessons": [
+    "Make destructive commands hard to run on the wrong host.",
+    "Keep backup tooling versions identical in prod and recovery tests.",
+    "More frequent incremental backups shorten WAL replay."
+  ],
+  "tags": [
+    "postgres",
+    "raid",
+    "backup-restore",
+    "wal-g"
+  ],
+  "added": "2026-12-31"
+}
